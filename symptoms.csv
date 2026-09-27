@@ -1,0 +1,11 @@
+fever,cough,fatigue,headache,thirst,frequent_urination,nausea,disease
+1,1,1,1,0,0,0,Flu
+1,1,1,0,0,0,1,Flu
+1,0,1,1,0,0,1,Flu
+0,0,1,0,1,1,0,Diabetes
+0,0,1,0,1,1,1,Diabetes
+0,1,1,0,0,0,1,Cold
+0,1,0,0,0,0,1,Cold
+0,1,1,1,0,0,1,Flu
+1,0,1,0,1,1,0,Diabetes
+0,1,0,1,0,0,0,Cold
