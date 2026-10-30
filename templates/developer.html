@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Profile — HealthPredict AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --secondary: #0f172a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--secondary); font-weight: 800; font-size: 1.25rem; }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #38bdf8); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.95rem; }
+        .nav-links a.active { color: var(--primary); }
+        .container { max-width: 800px; margin: 3rem auto; padding: 0 1.5rem; flex: 1; }
+        .profile-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .avatar { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, #0284c7, #38bdf8); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: 800; margin: 0 auto 1.5rem auto; box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.3); }
+        h1 { font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.35rem; }
+        .subtitle { color: var(--primary); font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; }
+        .bio { color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; max-width: 600px; margin: 0 auto 2rem auto; }
+        .skills-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+        .skill-tag { background: #f1f5f9; color: var(--secondary); padding: 0.4rem 0.85rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; }
+        .links-row { display: flex; justify-content: center; gap: 1rem; }
+        .btn-link { padding: 0.75rem 1.5rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #0369a1; }
+        .btn-outline { border: 1.5px solid var(--border); color: var(--secondary); }
+        .btn-outline:hover { background: #f8fafc; }
+        footer { background: #ffffff; border-top: 1px solid var(--border); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-icon">⚕️</div>
+            <span>HealthPredict AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Predictor</a></li>
+            <li><a href="/about">Architecture & Methodology</a></li>
+            <li><a href="/developer" class="active">Developer Profile</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="profile-card">
+            <div class="avatar">AK</div>
+            <h1>Anupma Kumari</h1>
+            <div class="subtitle">B.Tech Computer Science and Business Systems &bull; VIT</div>
+            <p class="bio">
+                Passionate software developer and business technology student focused on building robust, accessible software at the intersection of AI, Product Management, FinTech, and Data Analytics.
+            </p>
+            <div class="skills-grid">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Flask</span>
+                <span class="skill-tag">Scikit-Learn</span>
+                <span class="skill-tag">Pandas</span>
+                <span class="skill-tag">Machine Learning</span>
+                <span class="skill-tag">Product Management</span>
+                <span class="skill-tag">Data Modeling</span>
+                <span class="skill-tag">REST APIs</span>
+            </div>
+            <div class="links-row">
+                <a href="https://github.com/kanupma93-sketch" target="_blank" class="btn-link btn-primary">GitHub Profile</a>
+                <a href="/" class="btn-link btn-outline">&larr; Back to Predictor</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>AI in Healthcare &bull; Developed by Anupma Kumari</p>
+    </footer>
+</body>
+</html>

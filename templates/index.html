@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Healthcare — Predictive Analytics for Patient Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --secondary: #0f172a;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Navbar */
+        nav { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--secondary); font-weight: 800; font-size: 1.25rem; }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #38bdf8); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+        /* Container */
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+
+        /* Medical Disclaimer */
+        .disclaimer-banner { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 1rem 1.25rem; display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 2rem; }
+        .disclaimer-icon { color: var(--warning); font-size: 1.4rem; line-height: 1; }
+        .disclaimer-text h4 { font-size: 0.95rem; color: #92400e; margin-bottom: 0.25rem; font-weight: 700; }
+        .disclaimer-text p { font-size: 0.85rem; color: #b45309; line-height: 1.5; }
+
+        /* Header */
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .hero-badge { display: inline-block; background: var(--primary-light); color: var(--primary-dark); padding: 0.35rem 0.85rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .hero h1 { font-size: 2.25rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem; }
+        .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto; }
+
+        /* Main Grid */
+        .grid-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; }
+        @media (max-width: 900px) { .grid-layout { grid-template-columns: 1fr; } }
+
+        /* Card */
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .card-header { margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+        .card-header h2 { font-size: 1.25rem; font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 0.5rem; }
+
+        /* Symptoms Checkbox Grid */
+        .symptoms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; max-height: 420px; overflow-y: auto; padding-right: 0.5rem; margin-bottom: 1.5rem; }
+        .symptom-item { position: relative; }
+        .symptom-item input[type="checkbox"] { position: absolute; opacity: 0; cursor: pointer; }
+        .symptom-label { display: block; padding: 0.65rem 0.85rem; background: #f1f5f9; border: 1.5px solid transparent; border-radius: 10px; font-size: 0.88rem; font-weight: 600; color: var(--text-main); cursor: pointer; transition: all 0.2s; user-select: none; }
+        .symptom-item input[type="checkbox"]:checked + .symptom-label { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+        .symptom-label:hover { background: #e2e8f0; }
+
+        .btn-submit { width: 100%; padding: 0.85rem 1.5rem; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background 0.2s; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
+        .btn-submit:hover { background: var(--primary-dark); }
+
+        /* Result Panel */
+        .result-card { background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 1.75rem; }
+        .disease-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: #dcfce7; color: #15803d; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.9rem; font-weight: 800; margin-bottom: 1rem; }
+        .result-title { font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem; }
+        .result-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem; }
+        
+        .confidence-box { margin-bottom: 1.5rem; }
+        .confidence-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.4rem; }
+        .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0284c7); border-radius: 4px; }
+
+        .section-sub { font-size: 0.95rem; font-weight: 700; color: var(--secondary); margin: 1.25rem 0 0.5rem 0; display: flex; align-items: center; gap: 0.4rem; }
+        .pill-list { display: flex; flex-direction: column; gap: 0.5rem; }
+        .pill-item { font-size: 0.85rem; background: #f8fafc; border: 1px solid var(--border); padding: 0.6rem 0.85rem; border-radius: 8px; line-height: 1.4; display: flex; gap: 0.5rem; align-items: flex-start; }
+        .pill-item::before { content: "•"; color: var(--primary); font-weight: bold; }
+
+        /* Footer */
+        footer { background: #ffffff; border-top: 1px solid var(--border); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: auto; }
+        footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-icon">⚕️</div>
+            <span>HealthPredict AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" class="active">Predictor</a></li>
+            <li><a href="/about">Architecture & Methodology</a></li>
+            <li><a href="/developer">Developer Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Medical Disclaimer Banner -->
+        <div class="disclaimer-banner">
+            <div class="disclaimer-icon">⚠️</div>
+            <div class="disclaimer-text">
+                <h4>Informational & Educational Demonstration Only</h4>
+                <p>This system utilizes predictive machine learning models (Support Vector Classifiers) to correlate symptom features with diagnostic clusters. It is designed strictly for academic evaluation and clinical informatics research. <strong>It does not constitute medical advice or a substitute for professional clinical diagnosis.</strong> Always consult a licensed healthcare practitioner for medical guidance.</p>
+            </div>
+        </div>
+
+        <div class="hero">
+            <span class="hero-badge">Clinical Informatics & Predictive Analytics</span>
+            <h1>Intelligent Disease Prediction Engine</h1>
+            <p>Select presenting symptoms to trigger multiclass feature vectorization and retrieve evidence-based diagnostic possibilities, therapeutic precautions, and dietary guidance.</p>
+        </div>
+
+        <div class="grid-layout">
+            <!-- Left: Symptom Selector Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📋 Select Presenting Symptoms</h2>
+                </div>
+                {% if error %}
+                    <div style="background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1rem; font-weight: 600;">
+                        {{ error }}
+                    </div>
+                {% endif %}
+                <form action="/predict" method="POST">
+                    <div class="symptoms-grid">
+                        {% for s in symptoms %}
+                        <div class="symptom-item">
+                            <input type="checkbox" id="{{ s.id }}" name="symptoms" value="{{ s.id }}">
+                            <label for="{{ s.id }}" class="symptom-label">{{ s.label }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <span>Run Predictive Analytics</span>
+                        <span>⚡</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Results Panel -->
+            <div>
+                {% if result %}
+                <div class="result-card">
+                    <div class="disease-badge">✓ Top Diagnostic Match</div>
+                    <h2 class="result-title">{{ result.disease }}</h2>
+                    <p class="result-desc">{{ result.description }}</p>
+
+                    <div class="confidence-box">
+                        <div class="confidence-label">
+                            <span>Diagnostic Correlation Score</span>
+                            <span>{{ result.confidence }}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ result.confidence }}%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="section-sub">🛡️ Clinical & Lifestyle Precautions</div>
+                    <div class="pill-list">
+                        {% for p in result.precautions %}
+                        <div class="pill-item">{{ p }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="section-sub">🥗 Recommended Nutritional Regimen</div>
+                    <div class="pill-list">
+                        {% for d in result.diets %}
+                        <div class="pill-item">{{ d }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="section-sub">🏃 Physical Recovery & Workout Guidance</div>
+                    <div class="pill-list">
+                        {% for w in result.workouts %}
+                        <div class="pill-item">{{ w }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="card" style="text-align: center; padding: 3rem 1.5rem; color: var(--text-muted);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🩺</div>
+                    <h3 style="color: var(--secondary); margin-bottom: 0.5rem; font-weight: 700;">Awaiting Symptom Input</h3>
+                    <p style="font-size: 0.9rem; max-width: 320px; margin: 0 auto; line-height: 1.5;">Check one or more symptoms on the left and submit to view calibrated predictions, clinical descriptions, precautions, and dietary protocols.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>AI in Healthcare — Predictive Analytics for Patient Care &bull; Built with Flask & Scikit-Learn &bull; <a href="/about">View Architecture</a></p>
+    </footer>
+</body>
+</html>

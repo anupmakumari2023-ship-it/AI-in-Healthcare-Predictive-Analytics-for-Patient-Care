@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture & ML Methodology — HealthPredict AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --secondary: #0f172a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--secondary); font-weight: 800; font-size: 1.25rem; }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #38bdf8); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.95rem; }
+        .nav-links a.active { color: var(--primary); }
+        .container { max-width: 900px; margin: 2.5rem auto; padding: 0 1.5rem; flex: 1; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        h1 { font-size: 2rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.75rem; }
+        h2 { font-size: 1.3rem; font-weight: 700; color: var(--secondary); margin: 1.5rem 0 0.75rem 0; }
+        p { color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; font-size: 0.98rem; }
+        ul { margin-left: 1.5rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; font-size: 0.95rem; }
+        code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 6px; font-size: 0.9rem; color: #0f172a; }
+        footer { background: #ffffff; border-top: 1px solid var(--border); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-icon">⚕️</div>
+            <span>HealthPredict AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Predictor</a></li>
+            <li><a href="/about" class="active">Architecture & Methodology</a></li>
+            <li><a href="/developer">Developer Profile</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="card">
+            <h1>Machine Learning Architecture & Workflow</h1>
+            <p><strong>AI in Healthcare</strong> leverages supervised classification algorithms to bridge patient-reported symptomatology with evidence-based clinical diagnostic categories.</p>
+            
+            <h2>1. Feature Encoding & Symptom Vectorization</h2>
+            <p>Symptom inputs are modeled as an $N$-dimensional binary feature vector $\mathbf{x} = [x_1, x_2, \dots, x_N]^T \in \{0, 1\}^N$, where $x_i = 1$ denotes symptom presence and $x_i = 0$ denotes absence. The strict column schema ensures that feature ordering between offline training and real-time online inference remains 100% deterministic.</p>
+
+            <h2>2. Classification Algorithm (Support Vector Machine)</h2>
+            <p>The primary classification backbone is a <strong>Support Vector Classifier (SVC)</strong> with a linear decision boundary:</p>
+            <p>$$\min_{\mathbf{w}, b, \boldsymbol{\xi}} \frac{1}{2} \|\mathbf{w}\|^2 + C \sum_{i=1}^M \xi_i$$</p>
+            <p>SVC maximizes the margin between discrete disease feature clusters, preventing overfitting on sparse binary medical symptom vectors.</p>
+
+            <h2>3. Knowledge Base Correlation</h2>
+            <p>Once a target disease $\hat{y}$ is predicted, the system executes secondary hash lookups against curated clinical databases:</p>
+            <ul>
+                <li><strong>Description Engine:</strong> Explains pathophysiology and clinical progression.</li>
+                <li><strong>Precautionary Guidelines:</strong> Actionable steps to mitigate symptom exacerbation.</li>
+                <li><strong>Nutritional Therapy:</strong> Evidence-backed dietary adjustments (e.g. low-glycemic, low-sodium).</li>
+                <li><strong>Activity Guidance:</strong> Ergonomic and workout contraindications during recovery.</li>
+            </ul>
+
+            <h2>4. Limitations & Safe Clinical Use</h2>
+            <p>Automated machine learning classifiers operate on probabilistic pattern matching and cannot substitute for blood panels, radiographic imaging, or clinical auscultation. Predictions must always be evaluated in conjunction with medical professionals.</p>
+        </div>
+    </div>
+    <footer>
+        <p>AI in Healthcare &bull; Predictive Analytics for Patient Care</p>
+    </footer>
+</body>
+</html>
