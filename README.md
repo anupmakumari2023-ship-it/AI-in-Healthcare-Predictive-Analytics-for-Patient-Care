@@ -3,321 +3,197 @@
 [![Python](https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Framework-Flask_3.x-black?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![Scikit-Learn](https://img.shields.io/badge/ML-Scikit--Learn_SVC-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Tests: Passing](https://img.shields.io/badge/Tests-6%2F6_Passing-success)](#-testing--validation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: Passing](https://img.shields.io/badge/Tests-5%2F5_Passing-success)](#-testing--validation)
 
-> A clinical decision-support and predictive analytics web application utilizing supervised machine learning (Support Vector Classifiers) to correlate patient symptom presentations with diagnostic possibilities, lifestyle precautions, dietary protocols, and physical recovery guidance.
+> An educational clinical decision-support and predictive analytics web application built with **Python, Flask, and Scikit-Learn (`SVC`)**. It encodes patient-reported symptoms into a 20-dimensional binary vector, predicts top-3 differential diagnostic probabilities, and pairs predictions with relational precautions, dietary guidance, and recovery advisories.
 
 ---
 
 > [!IMPORTANT]
-> **Medical & Clinical Disclaimer:**  
-> This system is developed strictly for **academic demonstration, clinical informatics research, and portfolio evaluation**. It **does not constitute medical advice, diagnosis, or treatment**. Predictive outputs represent probabilistic correlations based on historical training data. Always seek the advice of a qualified physician or licensed healthcare provider with any medical questions.
+> **Educational & Non-Clinical Disclaimer:**  
+> This project is strictly an **academic portfolio and clinical informatics demonstration**. It is **not a clinically validated diagnostic tool** and **does not constitute medical advice, diagnosis, or treatment**. The training dataset (`data/symptoms.csv`) contains 27 synthetic prototype symptom profiles across 9 primary-care conditions. Always consult a qualified physician for medical decisions.
 
 ---
 
 ## 📋 Table of Contents
 - [Project Overview](#-project-overview)
-- [Problem Statement](#-problem-statement)
-- [Project Objectives](#-project-objectives)
-- [Key Features](#-key-features)
-- [Technology Stack](#-technology-stack)
-- [System Architecture](#-system-architecture)
-- [Machine Learning Workflow](#-machine-learning-workflow)
+- [Problem Statement & Objectives](#-problem-statement--objectives)
+- [Dataset Overview](#-dataset-overview)
+- [System Architecture & ML Workflow](#-system-architecture--ml-workflow)
+- [Genuine Model Evaluation Results](#-genuine-model-evaluation-results)
+- [Application Screenshots](#-application-screenshots)
 - [Folder Structure](#-folder-structure)
-- [Installation Requirements](#-installation-requirements)
-- [Step-by-Step Setup](#-step-by-step-setup)
-- [How to Run the Application](#-how-to-run-the-application)
-- [Testing & Validation](#-testing--validation)
+- [Installation & Quick Start](#-installation--quick-start)
 - [API Documentation](#-api-documentation)
-- [Known Limitations](#-known-limitations)
-- [Future Improvements](#-future-improvements)
+- [Testing & Validation](#-testing--validation)
+- [Known Limitations & Future Scope](#-known-limitations--future-scope)
 - [Author & Contact](#-author--contact)
 
 ---
 
 ## 🌟 Project Overview
 
-**AI in Healthcare** is an end-to-end predictive healthcare informatics engine. It addresses early-stage triage and informational support by allowing users to select presenting physiological symptoms, transforming those inputs into a binary feature vector, and evaluating them across trained decision boundaries.
-
-Beyond raw disease classification, the system cross-references four clinical knowledge bases to deliver a holistic patient report covering:
-1. **Clinical Pathophysiology:** Understandable description of the condition.
-2. **Immediate Precautions:** Actionable steps to mitigate symptom escalation.
-3. **Nutritional Guidance:** Evidence-backed dietary adjustments (e.g. low-sodium, low-glycemic, anti-inflammatory).
-4. **Physical Regimen:** Tailored mobility and workout guidance or strict rest advisories.
+**AI in Healthcare** demonstrates an end-to-end supervised ML pipeline—from deterministic binary feature encoding and reproducible training (`train_model.py`) to cross-validated evaluation (`evaluate_model.py`), REST API inference (`app.py`), and an interactive clinical dashboard (`templates/index.html`).
 
 ---
 
-## 🎯 Problem Statement
+## 🎯 Problem Statement & Objectives
 
-Patients experiencing non-emergency symptoms often experience uncertainty when navigating primary care options. Conversely, primary care clinicians face heavy triage burdens that can be expedited by structured, automated symptom intake systems. 
-
-Existing symptom checkers frequently rely on rigid rule trees that fail when symptoms present atypically. This project demonstrates how supervised machine learning classifiers can evaluate sparse multidimensional symptom matrices to identify high-probability disease clusters reliably.
-
----
-
-## 🎯 Project Objectives
-
-- **Standardized Feature Pipeline:** Establish an immutable 20-dimensional symptom encoding pipeline ensuring deterministic feature parity between offline model training and real-time inference.
-- **High-Margin Multiclass Classification:** Train a Support Vector Classifier (SVC) with calibrated probability estimation to rank potential diagnostic matches.
-- **Holistic Care Recommendations:** Integrate relational clinical guidance (precautions, diets, workouts) to empower patient health literacy.
-- **Lightweight, Zero-Failure Deployment:** Provide an adaptive model engine with built-in probabilistic fallback mechanisms so external evaluators can run the system without heavyweight wheel installations.
+- **Problem Statement:** Rule-tree symptom checkers break down when overlapping symptoms appear across respiratory, metabolic, and cardiovascular conditions. Structured ML classification with calibrated confidence probabilities and top-3 differential rankings provides clearer decision support.
+- **Objectives:**
+  1. Maintain a deterministic 20-feature binary symptom schema shared identically between training and inference.
+  2. Train and evaluate a multiclass Support Vector Classifier (`SVC(kernel="linear", probability=True)`) with a lightweight calibrated multinomial fallback (`model_engine.py`) so the app runs cleanly in both full ML and minimal Python environments.
+  3. Enforce strict input validation (`validate_symptoms`) on both web form and REST API endpoints.
+  4. Map predicted conditions to four structured clinical knowledge bases (`description.csv`, `precautions.csv`, `diets.csv`, `workouts.csv`).
 
 ---
 
-## 🚀 Key Features
+## 📊 Dataset Overview
 
-- **Interactive Symptom Selection:** Responsive grid allowing selection across 20 canonical symptoms (fever, cough, chest pain, dizziness, fatigue, nausea, blurred vision, etc.).
-- **Deterministic Vectorization:** Real-time conversion of selected inputs into an encoded feature vector matching the model's training schema.
-- **Calibrated Diagnostic Scoring:** Displays the top matched disease along with a percentage diagnostic correlation metric.
-- **Multidimensional Care Protocols:**
-  - 4 targeted clinical precautions.
-  - 4 tailored nutritional/dietary protocols.
-  - 4 recovery exercise & workout recommendations.
-- **RESTful API Endpoint:** Built-in `POST /api/predict` endpoint for headless programmatic integration and test automation.
-- **Educational UI:** Clean clinical design with dedicated Architecture and Developer Profile views.
+- **Source File:** `data/symptoms.csv` (**27 clinical symptom profiles × 20 binary symptom features**, **9 balanced disease classes** with 3 profiles per class).
+- **Target Classes:** `Asthma`, `Bronchitis`, `Cold`, `Diabetes`, `Flu`, `Gastroenteritis`, `Hypertension`, `Migraine`, `Pneumonia`.
+- **Relational Knowledge Bases (`data/`):**
+  - `description.csv`: Condition overview for each of the 9 classes.
+  - `precautions.csv`: 4 preventive steps per condition.
+  - `diets.csv`: 4 dietary recommendations per condition.
+  - `workouts.csv`: 4 physical recovery/rest advisories per condition.
 
 ---
 
-## 💻 Technology Stack
-
-| Layer | Component | Description |
-|---|---|---|
-| **Language** | Python 3.8+ | Core application and model logic. |
-| **Web Framework** | Flask 3.x | Lightweight WSGI web application framework and routing engine. |
-| **Machine Learning** | Scikit-Learn | Support Vector Machine (`SVC(kernel="linear", probability=True)`). |
-| **Data Engine** | Pandas / Standard CSV | Relational lookup tables for clinical precautions, diets, and workouts. |
-| **Frontend** | HTML5, CSS3, Jinja2 | Modern medical theme with responsive layout and accessible design. |
-| **Testing** | Python `unittest` | Automated unit and integration test suite. |
-
----
-
-## 🏗️ System Architecture
+## 🏗️ System Architecture & ML Workflow
 
 ```mermaid
 flowchart TD
-    subgraph Client["Patient / Clinician Interface"]
-        UI["Web Browser<br/>(Jinja2 / Responsive CSS)"]
-        Form["Symptom Multi-Select Checklist"]
-        ResultsView["Diagnostic Dossier & Guidance Card"]
-    end
-
-    subgraph Backend["Flask Application Server (app.py)"]
-        Router["HTTP Router (/ & /predict & /api/predict)"]
-        Encoder["Binary Vectorizer (20 Feature Columns)"]
-        Model["Predictor Engine (SVC / Calibrated NB)"]
-        KBLookup["Relational Knowledge Base Mapper"]
-    end
-
-    subgraph DataStore["Clinical Data Assets"]
-        SVC_PKL[("Trained Model<br/>models/svc.pkl")]
-        CSV_Sym[("symptoms.csv")]
-        CSV_Desc[("description.csv")]
-        CSV_Prec[("precautions.csv")]
-        CSV_Diet[("diets.csv")]
-        CSV_Work[("workouts.csv")]
-    end
-
-    Form -->|"POST /predict"| Router
-    Router --> Encoder
-    CSV_Sym -.->|"Defines Feature Schema"| Encoder
-    Encoder -->|"Input Vector [1, 0, 1...]"| Model
-    SVC_PKL -.->|"Loads Weights"| Model
-    Model -->|"Predicted Disease Class"| KBLookup
-    CSV_Desc --> KBLookup
-    CSV_Prec --> KBLookup
-    CSV_Diet --> KBLookup
-    CSV_Work --> KBLookup
-    KBLookup -->|"Consolidated Result Dict"| ResultsView
+    UI["Web UI / JSON Client<br/>(Selected Symptom Keys)"] --> Val["Schema Validation<br/>(validate_symptoms)"]
+    Val --> Enc["20-Dim Binary Vectorizer<br/>x ∈ {0, 1}²⁰"]
+    Enc --> Model["ClinicalDiseasePredictor<br/>(Scikit-Learn SVC / Calibrated Fallback)"]
+    Model --> Rank["Top-1 Match + Top-3 Differential Probabilities"]
+    Rank --> KB["Relational CSV Lookup<br/>(description, precautions, diets, workouts)"]
+    KB --> Out["Web Dashboard Card / JSON API Response"]
 ```
+
+### Preprocessing & Prediction Pipeline (`model_engine.py` & `app.py`)
+1. **Validation:** Rejects non-list payloads, empty symptom sets, and unknown symptom identifiers with HTTP `400`.
+2. **Vectorization:** Maps valid symptoms onto the canonical 20-column header order from `data/symptoms.csv`.
+3. **Classification:** Uses `SVC(kernel="linear", probability=True)` when `scikit-learn` is installed, or the built-in calibrated multinomial cosine-likelihood engine (`predict_proba` via softmax normalization) otherwise.
+4. **Post-Processing:** Ranks all 9 classes by predicted probability to surface the primary match alongside the **Top-3 Differential Probabilities**.
 
 ---
 
-## 🧠 Machine Learning Workflow
+## 🧪 Genuine Model Evaluation Results
 
-```
-Raw Symptoms Selection
-       │
-       ▼
-Binary Feature Encoding  ──>  x = [x₁, x₂, ..., x₂₀] ∈ {0, 1}²⁰
-       │
-       ▼
-Support Vector Classifier  ──>  wᵀx + b = 0 (Linear Decision Hyperplane)
-       │
-       ▼
-Probability Calibration  ──>  Platt Scaling / Softmax Probabilities
-       │
-       ▼
-Diagnostic Categorization  ──>  ŷ = argmax_k P(Disease = k | x)
-       │
-       ▼
-Clinical Knowledge Fusion  ──>  Merge Precautions, Diet, Workouts
-```
+Run `python3 evaluate_model.py` to reproduce **Stratified 3-Fold Cross-Validation** across all 27 profiles (`reports/evaluation_metrics.json`):
 
-1. **Symptom Vectorization:** Input symptoms are matched against a fixed 20-feature column header. Missing symptoms default to $0$, present symptoms evaluate to $1$.
-2. **Decision Boundary:** The Support Vector Classifier computes maximum-margin hyperplanes between distinct clinical clusters (e.g., *Flu*, *Common Cold*, *Diabetes*, *Hypertension*, *Bronchitis*, *Migraine*, *Gastroenteritis*, *Asthma*, *Pneumonia*).
-3. **Error Handling:** If no symptoms are selected, the validation layer returns a defensive HTTP 400 with user-friendly instructions.
+| Evaluation Metric | Verified 3-Fold CV Result | Notes |
+|---|---:|---|
+| **Protocol** | Stratified 3-Fold CV | 9 classes × 3 profiles each (`27` out-of-fold predictions) |
+| **Accuracy** | **85.19%** (`23 / 27`) | Evaluated using `ClinicalDiseasePredictor` fallback engine |
+| **Macro Precision** | **79.63%** | Unweighted mean across all 9 disease classes |
+| **Macro Recall** | **85.19%** | Unweighted mean across all 9 disease classes |
+| **Macro F1-Score** | **81.48%** | Harmonic mean per class |
+| **Macro ROC-AUC (OvR)** | **0.9969** | One-vs-Rest trapezoidal ROC-AUC across probability rankings |
+
+*(Note: Because the academic dataset has 27 curated profiles, these metrics measure generalization across the 3-fold splits of those profiles rather than real-world hospital populations.)*
+
+![Model Evaluation Confusion Matrix](assets/model_evaluation.png)
+
+---
+
+## 🖥️ Application Screenshots
+
+![HealthPredict AI Web Interface](assets/app_screenshot.png)
+*Live Flask UI prediction output for Flu symptoms showing preserved symptom checkboxes, confidence bar, Top-3 Differential Probabilities, precautions, diet, and workout guidance.*
 
 ---
 
 ## 📂 Folder Structure
 
-```
+```text
 AI-in-Healthcare-Predictive-Analytics-for-Patient-Care/
+├── assets/
+│   ├── app_screenshot.png       # Flask UI screenshot
+│   └── model_evaluation.png     # 3-Fold CV confusion matrix & metrics visual
 ├── data/
-│   ├── symptoms.csv             # 20-symptom training matrix across 9 diagnostic classes
-│   ├── description.csv          # Clinical descriptions and pathophysiology
-│   ├── precautions.csv          # 4 actionable precaution steps per condition
-│   ├── diets.csv                # 4 nutritional regimen recommendations per condition
-│   └── workouts.csv             # 4 physical activity & rest advisories per condition
+│   ├── symptoms.csv             # 27 rows x 20 binary symptom features (9 classes)
+│   ├── description.csv          # Clinical condition summaries
+│   ├── precautions.csv          # 4 precaution steps per class
+│   ├── diets.csv                # 4 dietary recommendations per class
+│   └── workouts.csv             # 4 recovery advisories per class
 ├── models/
-│   └── svc.pkl                  # Serialized trained model binary
+│   └── svc.pkl                  # Serialized ClinicalDiseasePredictor
+├── reports/
+│   └── evaluation_metrics.json  # Reproducible 3-Fold CV evaluation JSON
 ├── templates/
-│   ├── index.html               # Main interactive symptom checklist & result cards
-│   ├── about.html               # System architecture & machine learning documentation
-│   └── developer.html           # Developer background & contact info
-├── .gitignore                   # Excludes caches, venvs, and IDE configurations
-├── app.py                       # Main Flask web application & REST API routes
-├── model_engine.py              # ClinicalDiseasePredictor inference engine
-├── requirements.txt             # Pinned package dependencies
-├── test_app.py                  # Automated unit test suite (5 passing tests)
-├── train_model.py               # Reproducible model training & export script
-└── README.md                    # Comprehensive documentation
+│   ├── index.html               # Symptom selector + Top-3 differential card
+│   ├── about.html               # Architecture & methodology page
+│   └── developer.html           # Developer profile page
+├── app.py                       # Flask server, input validation & REST endpoints
+├── evaluate_model.py            # Stratified 3-Fold CV evaluation runner
+├── model_engine.py              # SVC + calibrated likelihood predictor class
+├── train_model.py               # Reproducible model training script
+├── test_app.py                  # Automated unit & integration tests (6 tests)
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## 🛠️ Installation & Setup
+## 🛠️ Installation & Quick Start
 
-### Prerequisites
-- **Python:** Python 3.8, 3.9, 3.10, 3.11, or 3.12.
-- **Git**
-
-### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/kanupma93-sketch/AI-in-Healthcare-Predictive-Analytics-for-Patient-Care.git
+git clone https://github.com/anupmakumari2023-ship-it/AI-in-Healthcare-Predictive-Analytics-for-Patient-Care.git
 cd AI-in-Healthcare-Predictive-Analytics-for-Patient-Care
-```
 
-### Step 2: Create a Virtual Environment (Recommended)
-```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-### Step 3: Install Dependencies
-```bash
+python3 -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
----
-
-## ▶️ How to Run the Application
-
-### 1. (Optional) Retrain the Model
-The repository already includes a pre-trained `models/svc.pkl`. To retrain from the raw dataset:
+### Train, Evaluate & Run
 ```bash
-python3 train_model.py
-```
-
-### 2. Start the Web Server
-```bash
-python3 app.py
-```
-- Server will initialize on `http://localhost:5000`.
-- Open your browser and navigate to `http://localhost:5000` to interact with the application.
-
----
-
-## 🧪 Testing & Validation
-
-Run the automated test suite verifying feature schema integrity, prediction accuracy, and route availability:
-```bash
-python3 test_app.py
-```
-**Expected Output:**
-```
-.....
-----------------------------------------------------------------------
-Ran 5 tests in 0.015s
-
-OK
+python3 train_model.py     # Retrain models/svc.pkl from data/symptoms.csv
+python3 evaluate_model.py  # Reproduce 3-Fold CV metrics -> reports/evaluation_metrics.json
+python3 app.py             # Start Flask app at http://localhost:5000
 ```
 
 ---
 
 ## 📡 API Documentation
 
-### POST `/api/predict`
-Accepts a JSON payload of presenting symptom keys and returns the diagnostic match with full clinical guidance.
+- `GET /api/health` — Returns model load status, symptom count (`20`), and condition count (`9`).
+- `GET /api/symptoms` — Returns canonical list of 20 valid symptom keys.
+- `POST /api/predict` — Validates symptom array and returns primary match, `top_predictions` (top 3), and clinical guidance:
 
-**Request:**
 ```bash
 curl -X POST http://localhost:5000/api/predict \
   -H "Content-Type: application/json" \
   -d '{"symptoms": ["fever", "cough", "sore_throat", "runny_nose", "body_ache", "chills"]}'
 ```
 
-**Response (HTTP 200):**
-```json
-{
-  "status": "success",
-  "data": {
-    "disease": "Flu",
-    "confidence": 40.5,
-    "description": "Influenza is an infectious viral respiratory illness causing sudden fever, body aches, sore throat, and severe fatigue.",
-    "precautions": [
-      "Rest thoroughly and isolate",
-      "Drink abundant electrolyte fluids",
-      "Take OTC antipyretics for fever",
-      "Seek immediate care if breathing is difficult"
-    ],
-    "diets": [
-      "Warm bone broths & vegetable soups",
-      "Citrus fruits & vitamin C foods",
-      "Honey & herbal ginger teas",
-      "Electrolyte fluids & coconut water"
-    ],
-    "workouts": [
-      "Bed rest only during fever",
-      "Gentle breathing exercises",
-      "Short seated mobility stretches once afebrile",
-      "Zero strenuous exertion"
-    ],
-    "matched_symptoms": [
-      "Fever",
-      "Cough",
-      "Sore Throat",
-      "Runny Nose",
-      "Body Ache",
-      "Chills"
-    ]
-  }
-}
+---
+
+## 🧪 Testing & Validation
+
+```bash
+python3 test_app.py
 ```
+Verifies all 6 automated tests (`Ran 6 tests in 0.040s — OK`): symptom schema loading, Flu prediction + top-3 probabilities, HTTP 200 across all UI/API routes, HTTP 400 validation on empty/invalid/unknown symptom inputs, and 3-Fold CV evaluation execution.
 
 ---
 
-## ⚠️ Known Limitations
+## ⚠️ Known Limitations & Future Scope
 
-- **Binary Feature Representation:** Current inputs model presence/absence ($1$ or $0$) without symptom severity scales (e.g. 1-10 pain score) or duration metrics (e.g. days present).
-- **Static Diagnostic Dictionary:** Covers 9 common outpatient primary-care disease clusters. Rare or specialized pathologies require broader training corpora.
-
----
-
-## 🔮 Future Improvements
-
-- [ ] Incorporate continuous severity weighting (e.g. Likert scale 1-5 for fatigue/fever).
-- [ ] Integration with HL7 / FHIR standards for clinical electronic health record (EHR) interoperability.
-- [ ] Add explainability overlays highlighting top contributing symptom weights per prediction.
-- [ ] Multi-language patient interface for regional community health workers.
+- **Small Synthetic Dataset:** 27 binary profiles limit real-world clinical coverage; expanding to larger de-identified datasets (e.g., MIMIC-IV / clinical symptom ontologies) is planned.
+- **Binary Inputs Only:** Symptoms are currently modeled as `0/1` without duration or severity weighting.
+- **Future Scope:** Severity-weighted feature encoding, HL7/FHIR integration, and SHAP/feature-importance explanations per prediction.
 
 ---
 
 ## 👩‍💻 Author & Contact
 
 **Anupma Kumari**  
-*B.Tech Computer Science and Business Systems, Vellore Institute of Technology (VIT)*  
-- **GitHub:** [@kanupma93-sketch](https://github.com/kanupma93-sketch)  
-- **Email:** suryamsolarpvtltd@gmail.com  
-- **Domains:** Health Informatics, Machine Learning, Product Management, Software Engineering
+*B.Tech in Computer Science and Business Systems, Vellore Institute of Technology (VIT)*  
+- **GitHub:** [@anupmakumari2023-ship-it](https://github.com/anupmakumari2023-ship-it)
+- **Email:** [kanupma93@gmail.com](mailto:kanupma93@gmail.com)
+- **Academic Email:** [anupma.kumari2023@vitstudent.ac.in](mailto:anupma.kumari2023@vitstudent.ac.in)

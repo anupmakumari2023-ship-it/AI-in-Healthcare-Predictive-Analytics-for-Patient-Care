@@ -1,0 +1,189 @@
+{
+  "evaluation_protocol": "Stratified 3-Fold Cross-Validation",
+  "classifier_backend": "Calibrated Multinomial Likelihood Engine (fallback)",
+  "dataset_rows": 27,
+  "num_features": 20,
+  "num_classes": 9,
+  "classes": [
+    "Asthma",
+    "Bronchitis",
+    "Cold",
+    "Diabetes",
+    "Flu",
+    "Gastroenteritis",
+    "Hypertension",
+    "Migraine",
+    "Pneumonia"
+  ],
+  "accuracy": 0.8519,
+  "macro_precision": 0.7963,
+  "macro_recall": 0.8519,
+  "macro_f1": 0.8148,
+  "macro_roc_auc_ovr": 0.9969,
+  "confusion_matrix": [
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "per_class_metrics": {
+    "Asthma": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "roc_auc_ovr": 0.9722,
+      "support": 3
+    },
+    "Bronchitis": {
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "f1_score": 0.6667,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    },
+    "Cold": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    },
+    "Diabetes": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    },
+    "Flu": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    },
+    "Gastroenteritis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    },
+    "Hypertension": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    },
+    "Migraine": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    },
+    "Pneumonia": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6667,
+      "roc_auc_ovr": 1.0,
+      "support": 3
+    }
+  }
+}

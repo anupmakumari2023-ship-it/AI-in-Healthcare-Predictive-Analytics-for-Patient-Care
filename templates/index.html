@@ -131,7 +131,7 @@
                     <div class="symptoms-grid">
                         {% for s in symptoms %}
                         <div class="symptom-item">
-                            <input type="checkbox" id="{{ s.id }}" name="symptoms" value="{{ s.id }}">
+                            <input type="checkbox" id="{{ s.id }}" name="symptoms" value="{{ s.id }}" {% if s.id in selected_symptoms %}checked{% endif %}>
                             <label for="{{ s.id }}" class="symptom-label">{{ s.label }}</label>
                         </div>
                         {% endfor %}
@@ -160,6 +160,23 @@
                             <div class="progress-fill" style="width: {{ result.confidence }}%;"></div>
                         </div>
                     </div>
+
+                    {% if result.top_predictions %}
+                    <div class="section-sub">📊 Top-3 Differential Probabilities</div>
+                    <div class="pill-list" style="margin-bottom: 1rem;">
+                        {% for item in result.top_predictions %}
+                        <div style="background: #f8fafc; border: 1px solid var(--border); padding: 0.55rem 0.85rem; border-radius: 8px;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:700; margin-bottom:4px;">
+                                <span>{{ item.disease }}</span>
+                                <span>{{ item.probability }}%</span>
+                            </div>
+                            <div class="progress-bar" style="height:6px;">
+                                <div class="progress-fill" style="width: {{ item.probability }}%;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
 
                     <div class="section-sub">🛡️ Clinical & Lifestyle Precautions</div>
                     <div class="pill-list">

@@ -53,15 +53,15 @@
             <p><strong>AI in Healthcare</strong> leverages supervised classification algorithms to bridge patient-reported symptomatology with evidence-based clinical diagnostic categories.</p>
             
             <h2>1. Feature Encoding & Symptom Vectorization</h2>
-            <p>Symptom inputs are modeled as an $N$-dimensional binary feature vector $\mathbf{x} = [x_1, x_2, \dots, x_N]^T \in \{0, 1\}^N$, where $x_i = 1$ denotes symptom presence and $x_i = 0$ denotes absence. The strict column schema ensures that feature ordering between offline training and real-time online inference remains 100% deterministic.</p>
+            <p>Symptom inputs are modeled as an <em>N</em>-dimensional binary feature vector <code>x = [x₁, x₂, …, xₙ]ᵀ ∈ {0, 1}ⁿ</code> (with <em>N</em> = 20 canonical symptoms), where <code>1</code> denotes symptom presence and <code>0</code> denotes absence. The strict CSV header schema ensures that feature ordering between offline training and real-time inference remains 100% deterministic.</p>
 
             <h2>2. Classification Algorithm (Support Vector Machine)</h2>
-            <p>The primary classification backbone is a <strong>Support Vector Classifier (SVC)</strong> with a linear decision boundary:</p>
-            <p>$$\min_{\mathbf{w}, b, \boldsymbol{\xi}} \frac{1}{2} \|\mathbf{w}\|^2 + C \sum_{i=1}^M \xi_i$$</p>
-            <p>SVC maximizes the margin between discrete disease feature clusters, preventing overfitting on sparse binary medical symptom vectors.</p>
+            <p>The primary classification backbone is a <strong>Support Vector Classifier (SVC)</strong> with a linear decision boundary (<code>SVC(kernel="linear", probability=True)</code>), paired with a calibrated cosine-likelihood fallback when lightweight environments omit scikit-learn:</p>
+            <p><code>min (1/2)||w||² + C Σ ξᵢ</code></p>
+            <p>Linear SVC maximizes the separating margin between discrete clinical feature clusters, avoiding overfitting on sparse binary medical symptom vectors.</p>
 
             <h2>3. Knowledge Base Correlation</h2>
-            <p>Once a target disease $\hat{y}$ is predicted, the system executes secondary hash lookups against curated clinical databases:</p>
+            <p>Once a target disease <code>ŷ</code> is predicted, the system executes secondary hash lookups against curated clinical databases:</p>
             <ul>
                 <li><strong>Description Engine:</strong> Explains pathophysiology and clinical progression.</li>
                 <li><strong>Precautionary Guidelines:</strong> Actionable steps to mitigate symptom exacerbation.</li>
